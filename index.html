@@ -263,7 +263,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         "description": "A student research portfolio focused on international security, political economy, political risk and South Asia."
       }
     </script>
-  </head>
+  <style id="ug-responsive">
+/* responsive fixes: phone, tablet, desktop */
+main { overflow-x: clip; }
+.hero > *, .research-grid > *, .featured-grid > *, .focus-grid > *, .standalone-paper, .paper-original, .paper-original * , .contact-form > * { min-width: 0; }
+.paper-original { max-width: 100%; }
+.paper-original article, .paper-original section, .paper-original div { max-width: 100%; }
+.standalone-paper, .profile-copy, .site-header, footer, .contact-form-section { overflow-wrap: anywhere; }
+img { max-width: 100%; }
+.filter-row { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .profile-card { width: 100%; max-width: 560px; justify-self: center; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; }
+  .profile-copy h2 { font-size: 1.7rem; line-height: 1.2; }
+  .contact-form-section { padding-inline: 24px; }
+}
+@media (max-width: 560px) {
+  .profile-card { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .profile-card .portrait-frame { width: 100%; max-width: 240px; margin: 0 auto; }
+  .standalone-paper { padding: 18px 14px; }
+  .standalone-paper h2 { font-size: 1.8rem; }
+  .paper-original h2 { font-size: 1.25rem; }
+  .contact-form-section { padding-inline: 18px; margin-block: 24px; }
+  .contact-form button { justify-self: stretch; }
+}
+</style>
+</head>
   <body>
     <a class="skip-link" href="#main">Skip to research</a>
     <header class="site-header">
@@ -517,6 +542,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 const menu=document.querySelector('.menu-button'),nav=document.querySelector('#site-nav');menu?.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened))});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');let count=0;document.querySelectorAll('.research-card').forEach(c=>{c.hidden=b.dataset.filter!=='all'&&c.dataset.type!==b.dataset.filter;if(!c.hidden)count++});document.querySelector('.archive-note').hidden=b.dataset.filter!=='all';document.querySelector('.empty-state').hidden=!!count}));document.querySelectorAll('.cite-button').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.citation);b.textContent='Citation copied'}catch{b.textContent='Copy unavailable; select the citation in the HTML source'}}));const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();</script><style id="ug-admin-style">
 #ug-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:#0b2447;color:#fff;font:14px/1.4 Arial,sans-serif}
 #ug-bar button{border:0;border-radius:7px;padding:9px 13px;background:#fff;color:#0b2447;font:600 14px Arial,sans-serif;cursor:pointer}
+@media(max-width:760px){#ug-bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#ug-bar button{flex:none}#ug-bar span{display:none}body.ug-admin{padding-bottom:70px}}
 #ug-bar button.on{background:#ffd54a}
 #ug-bar span{flex-basis:100%;text-align:center}
 body.ug-admin{padding-bottom:150px}
